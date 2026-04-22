@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D017 School Law — Study Tool</title>
+<style>
+/* ---------- RESET & BASE ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #1a1a1a;
+  background: #f7f5f0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #1e3a5f;
+  font-weight: 600;
+  line-height: 1.25;
+}
+h1 { font-size: 1.85rem; margin-bottom: 0.5rem; }
+h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; border-bottom: 2px solid #c9a96e; padding-bottom: 0.35rem; }
+h3 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; color: #2e5984; }
+h4 { font-size: 1.02rem; margin: 1rem 0 0.4rem; color: #4a4a4a; }
+p { margin-bottom: 0.85rem; }
+ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+li { margin-bottom: 0.35rem; }
+strong { color: #1e3a5f; }
+em { color: #5a5a5a; }
+.muted { color: #6b6b6b; font-size: 0.92rem; }
+a { color: #1e3a5f; }
+
+/* ---------- HEADER ---------- */
+header {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2e5984 100%);
+  color: #fff;
+  padding: 1.25rem 1rem 1rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+header h1 { color: #fff; font-size: 1.6rem; margin-bottom: 0.15rem; letter-spacing: 0.5px; }
+header .sub { color: #d9e2ec; font-size: 0.9rem; font-style: italic; }
+
+/* ---------- NAV ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #1e3a5f;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-bottom: 3px solid #c9a96e;
+}
+nav button {
+  background: transparent;
+  color: #d9e2ec;
+  border: none;
+  padding: 0.9rem 1.2rem;
+  cursor: pointer;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+  transition: all 0.2s;
+}
+nav button:hover { color: #fff; background: rgba(255,255,255,0.08); }
+nav button.active { color: #fff; border-bottom-color: #c9a96e; background: rgba(255,255,255,0.05); }
+
+/* ---------- MAIN ---------- */
+main { max-width: 1050px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+.section { display: none; }
+.section.active { display: block; animation: fadeIn 0.3s ease-in; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- HOME ---------- */
+.hero {
+  background: #fff;
+  border-left: 5px solid #c9a96e;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.competency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.comp-card {
+  background: #fff;
+  padding: 1rem 1.1rem;
+  border-radius: 4px;
+  border-top: 4px solid #2e5984;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.comp-card.focus { border-top-color: #c9a96e; background: #fff8ec; }
+.comp-card h4 { color: #1e3a5f; margin-top: 0; font-size: 1rem; }
+.comp-card .tag {
+  display: inline-block;
+  background: #c9a96e;
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 3px;
+  letter-spacing: 0.6px;
+  margin-bottom: 0.35rem;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+/* ---------- NOTES ---------- */
+.module {
+  background: #fff;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border-left: 4px solid #2e5984;
+}
+.module.focus { border-left-color: #c9a96e; }
+.module-num {
+  display: inline-block;
+  background: #1e3a5f;
+  color: #fff;
+  padding: 0.15rem 0.55rem;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 1px;
+  margin-right: 0.5rem;
+}
+.module .case { background: #f0ece3; padding: 0.6rem 0.9rem; border-left: 3px solid #c9a96e; margin: 0.5rem 0; border-radius: 0 3px 3px 0; }
+.module .case strong { color: #8b5a1f; }
+.module-toc {
+  background: #fff;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.module-toc h3 { margin-top: 0; }
+.module-toc ol { columns: 2; column-gap: 1.5rem; margin-left: 1.2rem; }
+.module-toc a { display: block; color: #2e5984; text-decoration: none; padding: 0.15rem 0; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 0.92rem; }
+.module-toc a:hover { color: #c9a96e; text-decoration: underline; }
+@media (max-width: 640px) { .module-toc ol { columns: 1; } }
+
+/* ---------- FLASHCARDS ---------- */
+.flash-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  align-items: center;
+}
+.flash-controls select, .flash-controls button {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  padding: 0.55rem 1rem;
+  font-size: 0.92rem;
+  border: 1px solid #c9a96e;
+  background: #fff;
+  color: #1e3a5f;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.flash-controls button:hover { background: #1e3a5f; color: #fff; }
+.flash-controls .counter { font-family: 'Helvetica Neue', Arial, sans-serif; color: #4a4a4a; font-size: 0.9rem; padding: 0 0.5rem; }
+.flashcard-wrap {
+  perspective: 1200px;
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+}
+.flashcard {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+  cursor: pointer;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.flash-face {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  min-height: 280px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #fff;
+  padding: 1.75rem;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #e5ddca;
+}
+.flash-face.front {
+  border-top: 5px solid #1e3a5f;
+}
+.flash-face.back {
+  transform: rotateY(180deg);
+  background: #fff8ec;
+  border-top: 5px solid #c9a96e;
+  text-align: left;
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+.flash-face.front .term {
+  font-size: 1.5rem;
+  color: #1e3a5f;
+  font-weight: 600;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+.flash-face.front .cat {
+  font-size: 0.72rem;
+  color: #c9a96e;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.flash-face.front .hint {
+  position: absolute;
+  bottom: 0.75rem;
+  font-size: 0.72rem;
+  color: #9b9b9b;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 1px;
+}
+.flash-face.back .def {
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  width: 100%;
+}
+
+/* ---------- QUIZ ---------- */
+.quiz-intro {
+  background: #fff;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  border-left: 4px solid #c9a96e;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.quiz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  align-items: center;
+}
+.quiz-controls select, .quiz-controls button {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  padding: 0.55rem 1rem;
+  font-size: 0.92rem;
+  border: 1px solid #c9a96e;
+  background: #fff;
+  color: #1e3a5f;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.quiz-controls button:hover { background: #1e3a5f; color: #fff; }
+.quiz-progress {
+  background: #e5ddca;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.quiz-progress-bar {
+  background: linear-gradient(90deg, #1e3a5f, #c9a96e);
+  height: 100%;
+  width: 0;
+  transition: width 0.4s;
+}
+.question-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  margin-bottom: 1.25rem;
+  border-left: 4px solid #1e3a5f;
+}
+.q-num {
+  color: #c9a96e;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.q-text { font-size: 1.08rem; font-weight: 600; color: #1e3a5f; margin-bottom: 1rem; font-family: 'Helvetica Neue', Arial, sans-serif; }
+.choices { list-style: none; margin: 0; padding: 0; }
+.choices li {
+  background: #f7f5f0;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+  font-family: Georgia, serif;
+}
+.choices li:hover { background: #fff8ec; border-color: #c9a96e; }
+.choices li.selected { border-color: #2e5984; background: #e8eef5; }
+.choices li.correct { border-color: #3a8b3a; background: #e8f5e8; color: #1a5d1a; }
+.choices li.incorrect { border-color: #b83a3a; background: #fbe8e8; color: #7a1a1a; }
+.choices li.disabled { pointer-events: none; opacity: 0.95; }
+.choice-letter { display: inline-block; width: 1.4rem; color: #c9a96e; font-weight: 700; }
+.explanation {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: #f0ece3;
+  border-left: 3px solid #c9a96e;
+  border-radius: 0 3px 3px 0;
+  font-size: 0.93rem;
+  display: none;
+}
+.explanation.show { display: block; animation: fadeIn 0.25s ease-in; }
+.explanation strong { color: #8b5a1f; }
+.quiz-nav { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+.quiz-nav button {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.95rem;
+  border: none;
+  background: #1e3a5f;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.quiz-nav button:disabled { background: #b0b0b0; cursor: not-allowed; }
+.quiz-nav button:hover:not(:disabled) { background: #2e5984; }
+.quiz-nav button.primary { background: #c9a96e; }
+.quiz-nav button.primary:hover:not(:disabled) { background: #b89452; }
+.score-card {
+  background: #fff;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-top: 5px solid #c9a96e;
+}
+.score-card .score-num { font-size: 3rem; color: #1e3a5f; font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 700; }
+.score-card .score-label { color: #6b6b6b; margin-bottom: 1rem; }
+.score-card .score-msg { font-size: 1.05rem; margin-bottom: 1.25rem; }
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 640px) {
+  header h1 { font-size: 1.3rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.08rem; }
+  nav button { padding: 0.7rem 0.8rem; font-size: 0.85rem; }
+  main { padding: 1rem 0.75rem 3rem; }
+  .module, .hero, .quiz-intro { padding: 1rem 1.1rem; }
+  .flash-face { padding: 1.25rem; min-height: 260px; }
+  .flash-face.front .term { font-size: 1.2rem; }
+  .question-card { padding: 1.1rem; }
+  .q-text { font-size: 1rem; }
+}
+
+footer {
+  text-align: center;
+  color: #8b8b8b;
+  font-size: 0.82rem;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid #e5ddca;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>D017 &mdash; School Law</h1>
+  <div class="sub">WGU M.S. Educational Leadership &bull; Comprehensive Study Tool</div>
+</header>
+
+<nav>
+  <button class="tab-btn active" data-tab="home">Home</button>
+  <button class="tab-btn" data-tab="notes">Study Notes</button>
+  <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+  <button class="tab-btn" data-tab="quiz">Practice Quiz</button>
+</nav>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="section active">
+  <div class="hero">
+    <h1>Welcome, David</h1>
+    <p>This study tool consolidates every module, landmark case, and legal concept from your D017 coursework into three focused study modes. Work through the <strong>Study Notes</strong> to build foundational knowledge, use <strong>Flashcards</strong> to drill key terms and cases, and test yourself with the <strong>Practice Quiz</strong>.</p>
+    <p class="muted">Fully offline. Works on any device. Your progress resets when you close the page &mdash; this is a study aid, not a tracker.</p>
+  </div>
+
+  <h2>The Five Competency Areas</h2>
+  <p>D017 is organized around five knowledge domains drawn from 11 modules. The area marked <em>Focus</em> is your flagged weak spot from the Course Planning Tool &mdash; extra flashcards and quiz items are weighted here.</p>
+
+  <div class="competency-grid">
+    <div class="comp-card focus">
+      <span class="tag">Focus Area</span>
+      <h4>Student Rights</h4>
+      <p class="muted">Modules 6, 7, 8 &mdash; speech, search &amp; seizure, due process, privacy, Title IX, corporal punishment.</p>
+    </div>
+    <div class="comp-card">
+      <h4>Teachers' Rights</h4>
+      <p class="muted">Modules 9, 10 &mdash; speech, religion, discrimination, contracts, tort liability.</p>
+    </div>
+    <div class="comp-card">
+      <h4>Students With Disabilities</h4>
+      <p class="muted">Module 11 &mdash; IDEA, Section 504, ADA, FAPE, LRE, IEP, child find, MDR.</p>
+    </div>
+    <div class="comp-card">
+      <h4>History &amp; Structure of School Law</h4>
+      <p class="muted">Modules 1, 2 &mdash; Horace Mann, ESEA&rarr;NCLB&rarr;ESSA, Constitution, federal/state/local roles.</p>
+    </div>
+    <div class="comp-card">
+      <h4>Race, Religion &amp; Instruction</h4>
+      <p class="muted">Modules 3, 4, 5 &mdash; desegregation, Establishment/Free Exercise, curriculum, ELL rights.</p>
+    </div>
+  </div>
+
+  <h2>How to Use This Tool</h2>
+  <ol>
+    <li><strong>Read the Study Notes</strong> module by module, paying extra attention to modules 6, 7, and 8.</li>
+    <li><strong>Drill the Flashcards</strong> by category. Flip, shuffle, and filter to focus on weak spots.</li>
+    <li><strong>Take the Practice Quiz</strong> to check recall. Review the explanation after each question &mdash; the explanation is where learning sticks.</li>
+    <li>Repeat. Spaced repetition beats cramming every time.</li>
+  </ol>
+</section>
+
+<!-- ============ STUDY NOTES ============ -->
+<section id="notes" class="section">
+  <div class="module-toc">
+    <h3>Module Index</h3>
+    <ol>
+      <li><a href="#m1">Historical Perspectives of Education</a></li>
+      <li><a href="#m2">Legal Systems &amp; School Law</a></li>
+      <li><a href="#m3">Desegregation &amp; Equal Protection</a></li>
+      <li><a href="#m4">Religion in Public Schools</a></li>
+      <li><a href="#m5">Curriculum, ELL &amp; Copyright</a></li>
+      <li><a href="#m6">Student Protections &amp; Due Process</a></li>
+      <li><a href="#m7">Student Care, Privacy &amp; FERPA</a></li>
+      <li><a href="#m8">Title IX &amp; Sexual Harassment</a></li>
+      <li><a href="#m9">Teacher Protections &amp; Speech</a></li>
+      <li><a href="#m10">Discrimination, Contracts &amp; Tort</a></li>
+      <li><a href="#m11">Students With Disabilities</a></li>
+    </ol>
+  </div>
+
+  <!-- ===== MODULE 1 ===== -->
+  <div class="module" id="m1">
+    <h3><span class="module-num">M1</span>Historical Perspectives of Education</h3>
+    <p><strong>Big idea:</strong> American public education was built incrementally through the efforts of reformers, federal legislation, and court interpretation of the Constitution. Knowing the chronology explains why modern schools look the way they do.</p>
+
+    <h4>Founders of the Common School</h4>
+    <ul>
+      <li><strong>Horace Mann</strong> &mdash; "Father of the Common School." As Secretary of the Massachusetts Board of Education, he championed free, universal, state-funded, nonsectarian education. Massachusetts passed the first Compulsory Attendance Act in <strong>1852</strong>.</li>
+      <li><strong>Noah Webster</strong> &mdash; Standardized American English and authored early textbooks that shaped a national curriculum.</li>
+      <li><strong>John Dewey</strong> &mdash; Progressive educator who pushed experiential, student-centered learning.</li>
+      <li><strong>Thomas Jefferson</strong> &mdash; Advocated publicly funded education as essential to a functioning democracy.</li>
+    </ul>
+
+    <h4>Foundational Federal Legislation</h4>
+    <ul>
+      <li><strong>Northwest Ordinance (1787)</strong> &mdash; Reserved land in new territories for public schools ("schools and the means of education shall forever be encouraged").</li>
+      <li><strong>Morrill Acts (1862, 1890)</strong> &mdash; Established land-grant colleges; the 1890 Act required states to either admit Black students or create separate institutions.</li>
+      <li><strong>ESEA (1965)</strong> &mdash; Elementary and Secondary Education Act. Johnson-era, part of the War on Poverty. Created <strong>Title I</strong> funding for low-income students. First major federal role in K-12.</li>
+      <li><strong>IASA (1994)</strong> &mdash; Improving America's Schools Act. Reauthorized ESEA; linked Title I funding to academic standards.</li>
+      <li><strong>NCLB (2002)</strong> &mdash; No Child Left Behind. Reauthorization of ESEA. Required annual testing in grades 3-8, Adequate Yearly Progress (AYP), "Highly Qualified Teacher" mandates, and sanctions for failing schools.</li>
+      <li><strong>ESSA (2015)</strong> &mdash; Every Student Succeeds Act. Current reauthorization. Returned accountability authority to states while keeping annual testing.</li>
+    </ul>
+
+    <h4>Key progression to remember</h4>
+    <p class="muted">Compulsory Attendance (MA 1852) &rarr; ESEA (1965) &rarr; IASA (1994) &rarr; NCLB (2002) &rarr; ESSA (2015).</p>
+  </div>
+
+  <!-- ===== MODULE 2 ===== -->
+  <div class="module" id="m2">
+    <h3><span class="module-num">M2</span>Legal Systems &amp; School Law</h3>
+    <p><strong>Big idea:</strong> Education is not mentioned in the U.S. Constitution, so under the <strong>10th Amendment</strong> it is a power reserved to the states. Federal involvement comes through spending clauses, civil rights, and the Bill of Rights.</p>
+
+    <h4>Constitutional Foundations</h4>
+    <ul>
+      <li><strong>1st Amendment</strong> &mdash; Religion (Establishment &amp; Free Exercise), speech, press, assembly. Most student/teacher speech and religion cases live here.</li>
+      <li><strong>4th Amendment</strong> &mdash; Unreasonable searches and seizures. Basis of <em>T.L.O.</em> and <em>Vernonia</em>.</li>
+      <li><strong>5th Amendment</strong> &mdash; Due process (federal), self-incrimination, takings.</li>
+      <li><strong>8th Amendment</strong> &mdash; Cruel and unusual punishment. <em>Ingraham v. Wright</em> held it does not apply to school discipline.</li>
+      <li><strong>10th Amendment</strong> &mdash; Powers not delegated to the U.S. belong to the states. Source of state authority over schools.</li>
+      <li><strong>14th Amendment</strong> &mdash; Equal Protection and Due Process applied to the states. Foundation of <em>Brown</em>, <em>Goss</em>, Title IX cases.</li>
+    </ul>
+
+    <h4>Federal / State / Local Roles</h4>
+    <ul>
+      <li><strong>Federal:</strong> funding strings (Title I, IDEA, Title IX), civil rights enforcement, constitutional floors.</li>
+      <li><strong>State:</strong> primary authority &mdash; sets standards, licensure, funding formulas, compulsory attendance, school boards, charter rules. Every state constitution contains an education clause.</li>
+      <li><strong>Local:</strong> school boards hire/fire, adopt budgets, set policy within state framework.</li>
+    </ul>
+
+    <h4>Court Structure</h4>
+    <ul>
+      <li>Federal: U.S. District Court &rarr; U.S. Court of Appeals (Circuit) &rarr; U.S. Supreme Court.</li>
+      <li>State: Trial Court &rarr; State Appellate Court &rarr; State Supreme Court.</li>
+      <li><strong>Stare decisis</strong> &mdash; courts follow precedent within their jurisdiction.</li>
+    </ul>
+  </div>
+
+  <!-- ===== MODULE 3 ===== -->
+  <div class="module" id="m3">
+    <h3><span class="module-num">M3</span>Desegregation &amp; Equal Protection</h3>
+    <p><strong>Big idea:</strong> The 14th Amendment's Equal Protection Clause drove a century-long shift from state-sanctioned segregation to affirmative integration &mdash; and now, in many districts, back to de facto segregation along housing lines.</p>
+
+    <h4>Defining Terms</h4>
+    <ul>
+      <li><strong>De jure segregation</strong> &mdash; Segregation by law or official action. Unconstitutional.</li>
+      <li><strong>De facto segregation</strong> &mdash; Segregation in fact (usually from housing patterns) without official government intent. Harder to remedy via the courts.</li>
+    </ul>
+
+    <h4>Landmark Cases</h4>
+    <div class="case"><strong>Plessy v. Ferguson (1896)</strong> &mdash; Established "separate but equal" doctrine. 14th Amendment did not prohibit segregation if facilities were nominally equal. Governed American public life for 58 years.</div>
+    <div class="case"><strong>Brown v. Board of Education (1954)</strong> &mdash; Overturned <em>Plessy</em> in public education. Separate educational facilities are <strong>inherently unequal</strong>. Violated the 14th Amendment's Equal Protection Clause.</div>
+    <div class="case"><strong>Brown II (1955)</strong> &mdash; Ordered desegregation "with all deliberate speed" &mdash; a phrase that states used to delay implementation for years.</div>
+    <div class="case"><strong>Swann v. Charlotte-Mecklenburg (1971)</strong> &mdash; Approved <strong>busing</strong>, redrawn attendance zones, and racial quotas as remedies for de jure segregation.</div>
+    <div class="case"><strong>Milliken v. Bradley (1974)</strong> &mdash; Limited busing across district lines without proof of multi-district violation. Weakened the reach of <em>Swann</em>.</div>
+    <div class="case"><strong>Parents Involved v. Seattle (2007)</strong> &mdash; Race cannot be the sole or predominant factor in student assignment even to achieve diversity, unless narrowly tailored to remedy past de jure segregation.</div>
+  </div>
+
+  <!-- ===== MODULE 4 ===== -->
+  <div class="module" id="m4">
+    <h3><span class="module-num">M4</span>Religion in Public Schools</h3>
+    <p><strong>Big idea:</strong> The 1st Amendment creates two commands &mdash; the <strong>Establishment Clause</strong> (government may not favor/sponsor religion) and the <strong>Free Exercise Clause</strong> (government may not burden sincere religious practice). School cases almost always balance the two.</p>
+
+    <h4>The Lemon Test (Lemon v. Kurtzman, 1971)</h4>
+    <p>A government action involving religion passes constitutional muster only if it:</p>
+    <ol>
+      <li>Has a <strong>secular purpose</strong>,</li>
+      <li>Has a <strong>principal effect</strong> that neither advances nor inhibits religion, and</li>
+      <li>Does not foster <strong>excessive government entanglement</strong> with religion.</li>
+    </ol>
+    <p class="muted">Still widely used as a framework though the Supreme Court has signaled it may be supplanted by the "history and tradition" test (Kennedy v. Bremerton, 2022).</p>
+
+    <h4>Establishment Clause Cases</h4>
+    <div class="case"><strong>Engel v. Vitale (1962)</strong> &mdash; State-composed prayer in public schools violates the Establishment Clause, even if voluntary and non-denominational.</div>
+    <div class="case"><strong>Abington v. Schempp (1963)</strong> &mdash; Bible reading and Lord's Prayer in public school classrooms unconstitutional.</div>
+    <div class="case"><strong>Wallace v. Jaffree (1985)</strong> &mdash; Alabama "moment of silence for meditation or voluntary prayer" struck down because legislative history showed a religious purpose.</div>
+    <div class="case"><strong>Lee v. Weisman (1992)</strong> &mdash; Clergy-led prayer at public school graduation is unconstitutional.</div>
+    <div class="case"><strong>Santa Fe ISD v. Doe (2000)</strong> &mdash; Student-led, student-initiated prayer over the PA system before football games unconstitutional.</div>
+    <div class="case"><strong>Edwards v. Aguillard (1987)</strong> &mdash; Louisiana "Creationism Act" requiring equal time with evolution violated the Establishment Clause.</div>
+
+    <h4>Free Exercise &amp; Equal Access</h4>
+    <div class="case"><strong>Wisconsin v. Yoder (1972)</strong> &mdash; Amish families could not be compelled to send children to school past 8th grade; free exercise outweighed the state's interest.</div>
+    <div class="case"><strong>Equal Access Act (1984)</strong> &mdash; Secondary schools receiving federal funds that allow non-curricular clubs must allow religious, political, and philosophical clubs on equal terms.</div>
+    <div class="case"><strong>Good News Club v. Milford (2001)</strong> &mdash; Schools opening facilities to community groups must include religious groups on equal terms (viewpoint neutrality).</div>
+    <div class="case"><strong>Kennedy v. Bremerton (2022)</strong> &mdash; Coach's personal, post-game prayer on the field was protected free exercise; moved the Court away from strict Lemon.</div>
+  </div>
+
+  <!-- ===== MODULE 5 ===== -->
+  <div class="module" id="m5">
+    <h3><span class="module-num">M5</span>Curriculum, ELL, &amp; Copyright</h3>
+    <p><strong>Big idea:</strong> States set curriculum, but federal entitlement laws protect ELL students and shape program design. Copyright law limits how teachers may reproduce materials.</p>
+
+    <h4>English Language Learners</h4>
+    <div class="case"><strong>Lau v. Nichols (1974)</strong> &mdash; Schools must provide meaningful access to curriculum for non-English-speaking students. Failure to do so violates Title VI of the Civil Rights Act. Basis of bilingual and ESL program requirements.</div>
+    <div class="case"><strong>Casta&ntilde;eda v. Pickard (1981)</strong> &mdash; Established the three-prong test for evaluating ELL programs: (1) based on sound educational theory, (2) implemented with adequate resources/personnel, (3) program evaluated and modified if students are not succeeding.</div>
+    <div class="case"><strong>Plyler v. Doe (1982)</strong> &mdash; States may not deny free public education to undocumented children; violates Equal Protection.</div>
+
+    <h4>Title I &amp; Entitlements</h4>
+    <ul>
+      <li><strong>Title I</strong> &mdash; Federal funds for schools serving high-poverty populations. Core of ESEA from 1965 onward.</li>
+      <li><strong>NCLB</strong> added testing-based accountability tied to Title I.</li>
+      <li><strong>ESSA</strong> returned flexibility to states while preserving annual testing and subgroup accountability (including ELL and students with disabilities).</li>
+    </ul>
+
+    <h4>Copyright &amp; Fair Use</h4>
+    <ul>
+      <li><strong>Fair use factors (4):</strong> purpose (educational, non-profit favored); nature of the work; amount used; effect on the market.</li>
+      <li>Teachers may generally use short excerpts for classroom instruction, but cannot replace a textbook or systematic use.</li>
+      <li><strong>TEACH Act (2002)</strong> &mdash; Expanded fair use for distance learning with safeguards.</li>
+    </ul>
+  </div>
+
+  <!-- ===== MODULE 6 (FOCUS) ===== -->
+  <div class="module focus" id="m6">
+    <h3><span class="module-num">M6</span>Student Protections &amp; Due Process <em style="font-size:0.85rem;color:#c9a96e;font-style:normal;">&bull; Focus Area</em></h3>
+    <p><strong>Big idea:</strong> Students "do not shed their constitutional rights at the schoolhouse gate" &mdash; but those rights are balanced against the school's duty to maintain order and educational mission. Know the key balancing tests.</p>
+
+    <h4>Student Speech</h4>
+    <div class="case"><strong>Tinker v. Des Moines (1969)</strong> &mdash; Black armbands protesting Vietnam were protected. Rule: schools may restrict student speech only if it causes <strong>substantial disruption</strong> or invades the rights of others. The baseline for student speech.</div>
+    <div class="case"><strong>Bethel v. Fraser (1986)</strong> &mdash; Lewd/vulgar student speech at a school assembly is not protected. Schools may enforce civility standards.</div>
+    <div class="case"><strong>Hazelwood v. Kuhlmeier (1988)</strong> &mdash; School-sponsored speech (student newspaper, plays, curricular expression) may be regulated if tied to <strong>legitimate pedagogical concerns</strong>.</div>
+    <div class="case"><strong>Morse v. Frederick (2007)</strong> &mdash; "Bong Hits 4 Jesus" banner. Schools may restrict student speech that <strong>promotes illegal drug use</strong> at school-sponsored events.</div>
+    <div class="case"><strong>Mahanoy v. B.L. (2021)</strong> &mdash; Off-campus social media speech ("F--- cheer...") protected. Schools have diminished authority over off-campus speech but not zero &mdash; threats, harassment, or cheating still actionable.</div>
+
+    <h4>Search &amp; Seizure (4th Amendment)</h4>
+    <div class="case"><strong>New Jersey v. T.L.O. (1985)</strong> &mdash; School officials need only <strong>reasonable suspicion</strong> (not probable cause) to search a student. Search must be (1) justified at inception and (2) reasonable in scope.</div>
+    <div class="case"><strong>Vernonia v. Acton (1995)</strong> &mdash; Random, suspicionless drug testing of student athletes upheld. Diminished expectation of privacy + safety concerns.</div>
+    <div class="case"><strong>Board of Education v. Earls (2002)</strong> &mdash; Expanded Vernonia to all competitive extracurricular participants.</div>
+    <div class="case"><strong>Safford v. Redding (2009)</strong> &mdash; Strip search of 13-year-old for ibuprofen was unconstitutional &mdash; the scope was unreasonable relative to the suspected infraction.</div>
+
+    <h4>Due Process in Discipline</h4>
+    <div class="case"><strong>Goss v. Lopez (1975)</strong> &mdash; Students facing suspension up to 10 days are entitled to: (1) oral/written notice of charges, (2) explanation of evidence, (3) opportunity to tell their side. Longer suspensions/expulsions require more formal process.</div>
+    <ul>
+      <li><strong>Substantive due process</strong> &mdash; the rule/punishment must be reasonable and not arbitrary.</li>
+      <li><strong>Procedural due process</strong> &mdash; fair procedures (notice, hearing) before deprivation of liberty/property (education is a property interest).</li>
+    </ul>
+  </div>
+
+  <!-- ===== MODULE 7 (FOCUS) ===== -->
+  <div class="module focus" id="m7">
+    <h3><span class="module-num">M7</span>Student Care, Privacy, &amp; FERPA <em style="font-size:0.85rem;color:#c9a96e;font-style:normal;">&bull; Focus Area</em></h3>
+    <p><strong>Big idea:</strong> Schools stand <em>in loco parentis</em> &mdash; in place of the parent &mdash; for student health, safety, and records. Federal privacy laws define the guardrails.</p>
+
+    <h4>FERPA (Family Educational Rights and Privacy Act, 1974)</h4>
+    <ul>
+      <li>Applies to all schools receiving federal funds.</li>
+      <li>Parents (and students 18+) have the right to <strong>inspect</strong> education records, <strong>request amendment</strong>, and <strong>consent to disclosure</strong>.</li>
+      <li>Records may be disclosed without consent to: school officials with legitimate educational interest, other schools on transfer, audit/evaluation officials, financial aid, judicial orders, health/safety emergencies.</li>
+      <li><strong>Directory information</strong> (name, address, grade level, etc.) may be released unless the parent opts out.</li>
+      <li><strong>Owasso v. Falvo (2002)</strong> &mdash; Peer grading (students grading each other's papers) does not violate FERPA.</li>
+    </ul>
+
+    <h4>HIPAA in Schools</h4>
+    <p>HIPAA protects medical records but generally does <strong>not</strong> apply to student health records kept by the school &mdash; those are FERPA education records. HIPAA applies when the school contracts with outside providers.</p>
+
+    <h4>Corporal Punishment</h4>
+    <div class="case"><strong>Ingraham v. Wright (1977)</strong> &mdash; Corporal punishment in public schools does not violate the 8th Amendment (cruel and unusual punishment). State tort/criminal law is the remedy for excessive force.</div>
+    <p>State laws vary &mdash; many states prohibit it, others permit with parental notice. Always follow district policy.</p>
+
+    <h4>Child Abuse Reporting</h4>
+    <ul>
+      <li><strong>CAPTA (Child Abuse Prevention and Treatment Act, 1974)</strong> &mdash; Federal framework for state reporting systems.</li>
+      <li>Educators are <strong>mandatory reporters</strong> in all 50 states. Failure to report can result in civil/criminal liability.</li>
+      <li>Reasonable suspicion is the standard &mdash; you do not need to investigate or prove.</li>
+    </ul>
+  </div>
+
+  <!-- ===== MODULE 8 (FOCUS) ===== -->
+  <div class="module focus" id="m8">
+    <h3><span class="module-num">M8</span>Title IX &amp; Sexual Harassment <em style="font-size:0.85rem;color:#c9a96e;font-style:normal;">&bull; Focus Area</em></h3>
+    <p><strong>Big idea:</strong> <strong>Title IX of the Education Amendments of 1972</strong> prohibits sex-based discrimination in any federally funded education program. It drives athletics equity, harassment response, and pregnancy/LGBTQ protections.</p>
+
+    <h4>Athletics &mdash; Three-Prong Test</h4>
+    <p>A school satisfies Title IX athletics requirements if it meets <strong>any one</strong> of:</p>
+    <ol>
+      <li>Participation opportunities are <strong>substantially proportionate</strong> to enrollment by sex.</li>
+      <li>The school shows a <strong>history and continuing practice</strong> of program expansion for the underrepresented sex.</li>
+      <li>The interests and abilities of the underrepresented sex are <strong>fully and effectively accommodated</strong>.</li>
+    </ol>
+
+    <h4>Sexual Harassment &mdash; Two Types</h4>
+    <ul>
+      <li><strong>Quid pro quo</strong> &mdash; submission to unwelcome sexual conduct is a condition of an educational benefit.</li>
+      <li><strong>Hostile environment</strong> &mdash; conduct severe, pervasive, and objectively offensive enough to deny equal access.</li>
+    </ul>
+
+    <h4>Landmark Cases</h4>
+    <div class="case"><strong>Gebser v. Lago Vista (1998)</strong> &mdash; School liable for <strong>teacher-on-student</strong> harassment only if (1) an official with authority to act had actual knowledge and (2) responded with <strong>deliberate indifference</strong>.</div>
+    <div class="case"><strong>Davis v. Monroe County (1999)</strong> &mdash; Extended the same standard to <strong>student-on-student</strong> harassment: actual knowledge + deliberate indifference + harassment so severe/pervasive it denies equal access.</div>
+    <div class="case"><strong>Jackson v. Birmingham (2005)</strong> &mdash; Title IX protects individuals from <strong>retaliation</strong> for complaining about sex discrimination.</div>
+    <div class="case"><strong>Franklin v. Gwinnett (1992)</strong> &mdash; Monetary damages are available under Title IX.</div>
+
+    <h4>Operational rules for leaders</h4>
+    <ul>
+      <li>Every district must have a designated <strong>Title IX Coordinator</strong> and a published grievance procedure.</li>
+      <li>Respond promptly to complaints &mdash; deliberate indifference is the liability trap.</li>
+      <li>Keep documentation of investigation steps.</li>
+    </ul>
+  </div>
+
+  <!-- ===== MODULE 9 ===== -->
+  <div class="module" id="m9">
+    <h3><span class="module-num">M9</span>Teacher Protections &amp; Speech</h3>
+    <p><strong>Big idea:</strong> Teachers have 1st Amendment rights but in reduced form because they speak partly as government employees. The test shifted over three cases.</p>
+
+    <h4>Teacher Speech Evolution</h4>
+    <div class="case"><strong>Pickering v. Board of Education (1968)</strong> &mdash; A teacher's public letter criticizing school board spending was protected as citizen speech on a matter of public concern. Established the <strong>Pickering balancing test</strong>: weigh employee's interest as a citizen against the employer's interest in efficient operation.</div>
+    <div class="case"><strong>Connick v. Myers (1983)</strong> &mdash; Speech on <strong>private grievances</strong> (internal workplace disputes) is not protected under the 1st Amendment. Narrowed Pickering to matters of public concern.</div>
+    <div class="case"><strong>Garcetti v. Ceballos (2006)</strong> &mdash; When public employees speak <strong>pursuant to official duties</strong>, they are not speaking as citizens and have no 1st Amendment protection. Huge impact on teacher curriculum speech.</div>
+
+    <h4>Teacher Religion</h4>
+    <ul>
+      <li>Teachers may not proselytize students during school hours (Establishment Clause concern).</li>
+      <li>Teachers retain personal free exercise off-duty.</li>
+      <li><strong>Kennedy v. Bremerton (2022)</strong> &mdash; personal, post-game prayer protected as private religious exercise.</li>
+      <li>Reasonable accommodation required under Title VII unless it imposes undue hardship.</li>
+    </ul>
+
+    <h4>Academic Freedom</h4>
+    <p>Limited in K-12. Teachers generally must follow approved curriculum. Challenges to book bans, supplemental materials, and controversial topics often decided under Garcetti (speech pursuant to duties = not protected).</p>
+  </div>
+
+  <!-- ===== MODULE 10 ===== -->
+  <div class="module" id="m10">
+    <h3><span class="module-num">M10</span>Discrimination, Contracts &amp; Tort</h3>
+    <p><strong>Big idea:</strong> Teacher employment is governed by a stack of federal civil rights laws, state contract law, and common-law tort principles.</p>
+
+    <h4>Major Employment Statutes</h4>
+    <ul>
+      <li><strong>Title VII of the Civil Rights Act (1964)</strong> &mdash; Prohibits employment discrimination on the basis of race, color, religion, sex, or national origin. Enforced by the <strong>EEOC</strong>.</li>
+      <li><strong>Equal Pay Act (1963)</strong> &mdash; Equal pay for equal work regardless of sex.</li>
+      <li><strong>ADEA (1967)</strong> &mdash; Age Discrimination in Employment Act. Protects workers age 40+.</li>
+      <li><strong>ADA (1990)</strong> &mdash; Americans with Disabilities Act. Prohibits discrimination against qualified individuals with disabilities; requires reasonable accommodations.</li>
+      <li><strong>FMLA (1993)</strong> &mdash; Family and Medical Leave Act. Up to 12 weeks unpaid, job-protected leave for qualifying medical/family events.</li>
+      <li><strong>Title IX (1972)</strong> &mdash; Also protects employees from sex-based discrimination in federally funded education programs.</li>
+    </ul>
+
+    <h4>Teacher Contracts &amp; Tenure</h4>
+    <ul>
+      <li><strong>Probationary contracts</strong> &mdash; Usually 3-5 years; can be non-renewed without cause in most states (but notice and sometimes reasons required).</li>
+      <li><strong>Tenure (continuing contracts)</strong> &mdash; After probationary period. Dismissal requires <strong>just cause</strong> + due process (notice, hearing, right to respond).</li>
+      <li><strong>Just cause</strong> typically includes: incompetence, insubordination, immorality, neglect of duty, conviction of a crime, reduction in force.</li>
+      <li><strong>Loudermill (1985)</strong> &mdash; Tenured public employees have a property interest and are entitled to pre-termination due process.</li>
+    </ul>
+
+    <h4>Tort Liability</h4>
+    <p>Four types school leaders must know:</p>
+    <ol>
+      <li><strong>Intentional torts</strong> &mdash; assault, battery, defamation, false imprisonment.</li>
+      <li><strong>Negligence</strong> &mdash; failure to use reasonable care. Requires (1) duty, (2) breach, (3) causation, (4) damages. Most common in schools.</li>
+      <li><strong>Strict liability</strong> &mdash; liability without fault for inherently dangerous activities (rarely applies to schools).</li>
+      <li><strong>Educational malpractice</strong> &mdash; generally <strong>not</strong> recognized by courts. Failure to educate is not actionable tort.</li>
+    </ol>
+    <p>Defenses: <em>contributory/comparative negligence</em>, <em>assumption of risk</em>, <em>governmental immunity</em> (varies by state).</p>
+  </div>
+
+  <!-- ===== MODULE 11 ===== -->
+  <div class="module" id="m11">
+    <h3><span class="module-num">M11</span>Students With Disabilities</h3>
+    <p><strong>Big idea:</strong> Three federal laws protect students with disabilities. They overlap but serve different purposes. Know which law does what, and the core IDEA vocabulary.</p>
+
+    <h4>The Three Laws</h4>
+    <ul>
+      <li><strong>Section 504 of the Rehabilitation Act (1973)</strong> &mdash; Civil rights law. Prohibits disability discrimination in any program receiving federal funds. Broad definition: any physical/mental impairment that substantially limits a major life activity. Provides <strong>504 Plans</strong> (accommodations).</li>
+      <li><strong>IDEA &mdash; Individuals with Disabilities Education Act (originally PL 94-142 in 1975, renamed IDEA 1990)</strong> &mdash; Federal funding law. Guarantees eligible children FAPE in the LRE via an IEP. 13 eligibility categories.</li>
+      <li><strong>ADA &mdash; Americans with Disabilities Act (1990)</strong> &mdash; Broader civil rights law. Applies regardless of federal funding. Requires reasonable accommodations in all public accommodations (including private schools).</li>
+    </ul>
+
+    <h4>IDEA Core Vocabulary</h4>
+    <ul>
+      <li><strong>FAPE</strong> &mdash; Free Appropriate Public Education. No-cost special education and related services designed to meet the child's unique needs.</li>
+      <li><strong>LRE</strong> &mdash; Least Restrictive Environment. To the maximum extent appropriate, students with disabilities are educated with non-disabled peers.</li>
+      <li><strong>IEP</strong> &mdash; Individualized Education Program. Written plan updated annually; includes present levels, measurable goals, services, accommodations, placement.</li>
+      <li><strong>IEP Team</strong> &mdash; Must include parent(s), general education teacher, special education teacher, LEA representative, someone to interpret evaluation results, and the student when appropriate.</li>
+      <li><strong>Child Find</strong> &mdash; Affirmative duty of districts to identify, locate, and evaluate all children with disabilities within their jurisdiction.</li>
+      <li><strong>Procedural safeguards</strong> &mdash; Parents have rights to notice, consent, records access, independent evaluation, mediation, due process hearing.</li>
+      <li><strong>Stay-put provision</strong> &mdash; During disputes, child remains in current placement.</li>
+      <li><strong>MDR (Manifestation Determination Review)</strong> &mdash; If a student with a disability is disciplined for &gt;10 days, the IEP team must determine whether the behavior was (1) caused by or had a direct and substantial relationship to the disability, or (2) the direct result of the district's failure to implement the IEP.</li>
+    </ul>
+
+    <h4>13 IDEA Eligibility Categories</h4>
+    <p class="muted">Autism; Deaf-Blindness; Deafness; Emotional Disturbance; Hearing Impairment; Intellectual Disability; Multiple Disabilities; Orthopedic Impairment; Other Health Impairment (OHI); Specific Learning Disability (SLD); Speech or Language Impairment; Traumatic Brain Injury; Visual Impairment (including blindness).</p>
+
+    <h4>Landmark IDEA/504/ADA Cases</h4>
+    <div class="case"><strong>Board of Education v. Rowley (1982)</strong> &mdash; FAPE requires an IEP "reasonably calculated to enable the child to receive educational benefit" &mdash; not to maximize potential.</div>
+    <div class="case"><strong>Endrew F. v. Douglas County (2017)</strong> &mdash; Raised the Rowley bar. IEP must be "reasonably calculated to enable the child to make progress appropriate in light of the child's circumstances." More than de minimis.</div>
+    <div class="case"><strong>Honig v. Doe (1988)</strong> &mdash; Established the 10-day disciplinary rule. Schools cannot unilaterally remove a student with a disability for more than 10 school days without an MDR and due process.</div>
+    <div class="case"><strong>Irving ISD v. Tatro (1984)</strong> &mdash; Related services (e.g., clean intermittent catheterization) must be provided under IDEA if required for the child to benefit from education.</div>
+    <div class="case"><strong>Cedar Rapids v. Garret F. (1999)</strong> &mdash; Continuous nursing services required as related services even if expensive.</div>
+    <div class="case"><strong>Schaffer v. Weast (2005)</strong> &mdash; Burden of proof in IDEA due process hearings rests on the party seeking relief (usually parents).</div>
+  </div>
+
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section id="flashcards" class="section">
+  <h2>Flashcards</h2>
+  <p>Click the card to flip. Use the controls to shuffle, filter by category, or step through the deck.</p>
+
+  <div class="flash-controls">
+    <select id="flash-filter">
+      <option value="all">All Categories</option>
+      <option value="history">History &amp; Legislation</option>
+      <option value="court">Court Cases</option>
+      <option value="terms">Key Terms</option>
+      <option value="disabilities">Disabilities</option>
+      <option value="student">Student Rights (Focus)</option>
+    </select>
+    <button id="flash-shuffle">Shuffle</button>
+    <button id="flash-prev">&larr; Prev</button>
+    <span class="counter" id="flash-counter">0 / 0</span>
+    <button id="flash-next">Next &rarr;</button>
+  </div>
+
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="flashcard">
+      <div class="flash-face front">
+        <div class="cat" id="flash-cat">&nbsp;</div>
+        <div class="term" id="flash-term">Loading...</div>
+        <div class="hint">Click to reveal</div>
+      </div>
+      <div class="flash-face back">
+        <div class="def" id="flash-def"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" class="section">
+  <div class="quiz-intro">
+    <h2 style="margin-top:0;border:none;padding:0">Practice Quiz</h2>
+    <p>Answer each question, then review the instant feedback and explanation before moving on. Questions are drawn from your D017 pre-assessment key and exam study guide.</p>
+  </div>
+
+  <div class="quiz-controls" id="quiz-start-controls">
+    <select id="quiz-mode">
+      <option value="all">All Questions (full bank)</option>
+      <option value="20">Quick Quiz (20 random)</option>
+      <option value="student">Student Rights Focus</option>
+      <option value="disabilities">Disabilities Focus</option>
+      <option value="history">History &amp; Structure</option>
+      <option value="religion">Religion &amp; Curriculum</option>
+      <option value="teachers">Teachers' Rights</option>
+    </select>
+    <button id="quiz-start">Start Quiz</button>
+  </div>
+
+  <div id="quiz-body" style="display:none;">
+    <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz-bar"></div></div>
+    <div id="question-container"></div>
+    <div class="quiz-nav">
+      <button id="quiz-restart">Restart</button>
+      <button id="quiz-next" class="primary">Next Question</button>
+    </div>
+  </div>
+
+  <div id="quiz-result" style="display:none;"></div>
+</section>
+
+</main>
+
+<footer>
+  D017 School Law Study Tool &bull; Built for WGU M.S. Educational Leadership &bull; v1.0
+</footer>
+
+<script>
+/* ===== TAB NAVIGATION ===== */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* ===== FLASHCARDS DATA ===== */
+const FLASHCARDS = [
+  // --- HISTORY & LEGISLATION ---
+  { cat: 'history', term: 'Horace Mann', def: '"Father of the Common School." Led Massachusetts Board of Education and championed free, universal, state-funded, nonsectarian education in the 1830s-40s.' },
+  { cat: 'history', term: 'Compulsory Attendance Act (1852)', def: 'Massachusetts passed the first state law requiring children to attend school. Became the model for other states.' },
+  { cat: 'history', term: 'Northwest Ordinance (1787)', def: 'Reserved land in U.S. territories for public schools: "schools and the means of education shall forever be encouraged."' },
+  { cat: 'history', term: 'Morrill Acts (1862, 1890)', def: 'Established land-grant colleges. The 1890 Act required states to admit Black students or create separate institutions.' },
+  { cat: 'history', term: 'ESEA (1965)', def: 'Elementary and Secondary Education Act. Johnson-era War on Poverty law; created Title I funding for low-income students. First major federal K-12 role.' },
+  { cat: 'history', term: 'Title I', def: 'ESEA funding stream for schools serving high-poverty students. Core of federal education aid since 1965.' },
+  { cat: 'history', term: 'IASA (1994)', def: 'Improving America\'s Schools Act. Reauthorized ESEA; linked Title I funding to academic standards.' },
+  { cat: 'history', term: 'NCLB (2002)', def: 'No Child Left Behind. Required annual testing grades 3-8, AYP, "Highly Qualified Teacher" standards, and sanctions for failing schools.' },
+  { cat: 'history', term: 'ESSA (2015)', def: 'Every Student Succeeds Act. Current ESEA reauthorization. Returned accountability authority to states while keeping annual testing.' },
+  { cat: 'history', term: 'FERPA (1974)', def: 'Family Educational Rights and Privacy Act. Protects privacy of student education records; grants parents/eligible students rights to inspect, amend, consent to disclosure.' },
+  { cat: 'history', term: 'HIPAA (1996)', def: 'Health Insurance Portability and Accountability Act. Protects medical records; generally does NOT apply to school-kept student health records (FERPA does).' },
+  { cat: 'history', term: 'Title IX (1972)', def: 'Prohibits sex-based discrimination in any federally funded education program. Drives athletics equity, harassment response, pregnancy and LGBTQ protections.' },
+  { cat: 'history', term: 'Title VII (1964)', def: 'Civil Rights Act provision prohibiting employment discrimination based on race, color, religion, sex, or national origin. Enforced by EEOC.' },
+  { cat: 'history', term: 'ADEA (1967)', def: 'Age Discrimination in Employment Act. Protects workers age 40+.' },
+  { cat: 'history', term: 'ADA (1990)', def: 'Americans with Disabilities Act. Prohibits disability discrimination; requires reasonable accommodations. Broader than 504 because it applies regardless of federal funding.' },
+  { cat: 'history', term: 'FMLA (1993)', def: 'Family and Medical Leave Act. Up to 12 weeks unpaid, job-protected leave for qualifying medical or family events.' },
+  { cat: 'history', term: 'Section 504 (1973)', def: 'Rehabilitation Act civil rights law prohibiting disability discrimination by any program receiving federal funds. Provides 504 accommodation plans.' },
+  { cat: 'history', term: 'PL 94-142 (1975)', def: 'Education for All Handicapped Children Act. Original federal special education law. Renamed IDEA in 1990.' },
+  { cat: 'history', term: 'IDEA', def: 'Individuals with Disabilities Education Act. Federal funding law guaranteeing eligible children FAPE in the LRE via an IEP. 13 eligibility categories.' },
+  { cat: 'history', term: 'CAPTA (1974)', def: 'Child Abuse Prevention and Treatment Act. Federal framework for state child abuse reporting systems. Teachers are mandatory reporters.' },
+  { cat: 'history', term: 'Equal Access Act (1984)', def: 'Secondary schools receiving federal funds that allow non-curricular clubs must allow religious, political, and philosophical clubs on equal terms.' },
+  { cat: 'history', term: 'Equal Pay Act (1963)', def: 'Requires equal pay for equal work regardless of sex.' },
+  { cat: 'history', term: 'TEACH Act (2002)', def: 'Expanded fair use of copyrighted materials in distance learning with technological and procedural safeguards.' },
+
+  // --- COURT CASES ---
+  { cat: 'court', term: 'Plessy v. Ferguson (1896)', def: 'Established "separate but equal" doctrine. Permitted state-sanctioned segregation for 58 years until Brown.' },
+  { cat: 'court', term: 'Brown v. Board of Education (1954)', def: 'Overturned Plessy in public education. Separate educational facilities are inherently unequal. Violated 14th Amendment Equal Protection.' },
+  { cat: 'court', term: 'Brown II (1955)', def: 'Ordered desegregation "with all deliberate speed" &mdash; language that allowed years of delay.' },
+  { cat: 'court', term: 'Swann v. Charlotte-Mecklenburg (1971)', def: 'Approved busing, redrawn attendance zones, and racial quotas as remedies for de jure segregation.' },
+  { cat: 'court', term: 'Milliken v. Bradley (1974)', def: 'Limited busing across district lines without proof of multi-district violation.' },
+  { cat: 'court', term: 'Plyler v. Doe (1982)', def: 'States may not deny free public education to undocumented children. Violates Equal Protection.' },
+  { cat: 'court', term: 'Parents Involved v. Seattle (2007)', def: 'Race cannot be the sole or predominant factor in student assignment even to achieve diversity, absent narrowly tailored remedial purpose.' },
+  { cat: 'court', term: 'Lemon v. Kurtzman (1971)', def: 'Established the Lemon Test: (1) secular purpose, (2) principal effect neither advances nor inhibits religion, (3) no excessive government entanglement with religion.' },
+  { cat: 'court', term: 'Engel v. Vitale (1962)', def: 'State-composed prayer in public schools violates the Establishment Clause even if voluntary.' },
+  { cat: 'court', term: 'Abington v. Schempp (1963)', def: 'Mandatory Bible reading and Lord\'s Prayer in public schools unconstitutional.' },
+  { cat: 'court', term: 'Wallace v. Jaffree (1985)', def: 'Alabama "moment of silence for meditation or voluntary prayer" struck down because legislative history revealed religious purpose.' },
+  { cat: 'court', term: 'Lee v. Weisman (1992)', def: 'Clergy-led prayer at public school graduation unconstitutional.' },
+  { cat: 'court', term: 'Santa Fe ISD v. Doe (2000)', def: 'Student-led, student-initiated prayer over PA before football games unconstitutional.' },
+  { cat: 'court', term: 'Edwards v. Aguillard (1987)', def: 'Louisiana "Creationism Act" requiring equal time with evolution violated Establishment Clause.' },
+  { cat: 'court', term: 'Wisconsin v. Yoder (1972)', def: 'Amish families could not be compelled to send children to school past 8th grade. Free Exercise outweighed state interest.' },
+  { cat: 'court', term: 'Good News Club v. Milford (2001)', def: 'Schools opening facilities to community groups must include religious groups on equal terms (viewpoint neutrality).' },
+  { cat: 'court', term: 'Kennedy v. Bremerton (2022)', def: 'Coach\'s personal, post-game prayer on the field was protected free exercise. Moved Supreme Court away from strict Lemon test.' },
+  { cat: 'court', term: 'Lau v. Nichols (1974)', def: 'Schools must provide meaningful access to curriculum for non-English-speaking students. Violated Title VI of the Civil Rights Act.' },
+  { cat: 'court', term: 'Casta&ntilde;eda v. Pickard (1981)', def: 'Three-prong ELL program test: (1) based on sound educational theory, (2) adequately resourced, (3) evaluated and modified if students aren\'t succeeding.' },
+  { cat: 'court', term: 'Tinker v. Des Moines (1969)', def: 'Students don\'t "shed their constitutional rights at the schoolhouse gate." Schools may restrict speech only if it causes substantial disruption or invades others\' rights.' },
+  { cat: 'court', term: 'Bethel v. Fraser (1986)', def: 'Lewd/vulgar student speech at a school assembly is not protected. Schools may enforce civility standards.' },
+  { cat: 'court', term: 'Hazelwood v. Kuhlmeier (1988)', def: 'School-sponsored speech (student newspaper, curricular expression) may be regulated if tied to legitimate pedagogical concerns.' },
+  { cat: 'court', term: 'Morse v. Frederick (2007)', def: '"Bong Hits 4 Jesus" banner. Schools may restrict student speech promoting illegal drug use at school-sponsored events.' },
+  { cat: 'court', term: 'Mahanoy v. B.L. (2021)', def: 'Off-campus social media speech protected; schools have diminished &mdash; but not zero &mdash; authority over off-campus student speech.' },
+  { cat: 'court', term: 'New Jersey v. T.L.O. (1985)', def: 'School officials need only reasonable suspicion (not probable cause) to search a student. Search must be justified at inception and reasonable in scope.' },
+  { cat: 'court', term: 'Vernonia v. Acton (1995)', def: 'Random, suspicionless drug testing of student athletes upheld. Diminished expectation of privacy + safety concerns.' },
+  { cat: 'court', term: 'Board of Education v. Earls (2002)', def: 'Expanded Vernonia &mdash; drug testing to all competitive extracurricular participants.' },
+  { cat: 'court', term: 'Safford v. Redding (2009)', def: 'Strip search of 13-year-old for ibuprofen was unconstitutional; scope was unreasonable relative to the suspected infraction.' },
+  { cat: 'court', term: 'Goss v. Lopez (1975)', def: 'Students facing suspensions up to 10 days entitled to: oral/written notice, explanation of evidence, opportunity to tell their side.' },
+  { cat: 'court', term: 'Ingraham v. Wright (1977)', def: 'Corporal punishment in public schools does not violate 8th Amendment cruel-and-unusual punishment clause. State tort/criminal law is the remedy.' },
+  { cat: 'court', term: 'Owasso v. Falvo (2002)', def: 'Peer grading (students grading each other\'s papers) does not violate FERPA.' },
+  { cat: 'court', term: 'Gebser v. Lago Vista (1998)', def: 'Teacher-on-student harassment liability requires: (1) official with authority had actual knowledge and (2) responded with deliberate indifference.' },
+  { cat: 'court', term: 'Davis v. Monroe County (1999)', def: 'Student-on-student harassment liability: actual knowledge + deliberate indifference + harassment so severe/pervasive it denies equal access.' },
+  { cat: 'court', term: 'Jackson v. Birmingham (2005)', def: 'Title IX protects individuals from retaliation for complaining about sex discrimination.' },
+  { cat: 'court', term: 'Franklin v. Gwinnett (1992)', def: 'Monetary damages are available under Title IX.' },
+  { cat: 'court', term: 'Pickering v. Board of Education (1968)', def: 'Teacher public letter about school board spending protected. Established Pickering balancing test: employee\'s interest as citizen vs. employer\'s interest in efficient operation.' },
+  { cat: 'court', term: 'Connick v. Myers (1983)', def: 'Speech on private grievances (internal workplace disputes) not protected. Narrowed Pickering to matters of public concern.' },
+  { cat: 'court', term: 'Garcetti v. Ceballos (2006)', def: 'Public employees speaking pursuant to official duties have no 1st Amendment protection. Major impact on teacher curriculum speech.' },
+  { cat: 'court', term: 'Loudermill (1985)', def: 'Tenured public employees have a property interest and are entitled to pre-termination due process (notice, hearing).' },
+  { cat: 'court', term: 'Board of Education v. Rowley (1982)', def: 'FAPE requires IEP "reasonably calculated to enable the child to receive educational benefit" &mdash; not to maximize potential.' },
+  { cat: 'court', term: 'Endrew F. v. Douglas County (2017)', def: 'Raised Rowley bar. IEP must enable the child to make progress "appropriate in light of the child\'s circumstances." More than de minimis.' },
+  { cat: 'court', term: 'Honig v. Doe (1988)', def: '10-day disciplinary rule. Schools cannot unilaterally remove a student with a disability for more than 10 school days without MDR and due process.' },
+  { cat: 'court', term: 'Irving ISD v. Tatro (1984)', def: 'Related services (e.g., clean intermittent catheterization) must be provided under IDEA if required for the child to benefit from education.' },
+  { cat: 'court', term: 'Cedar Rapids v. Garret F. (1999)', def: 'Continuous nursing services required as related services even if expensive, as long as not strictly medical (physician-only).' },
+  { cat: 'court', term: 'Schaffer v. Weast (2005)', def: 'Burden of proof in IDEA due process hearings rests on the party seeking relief (usually parents).' },
+
+  // --- KEY TERMS ---
+  { cat: 'terms', term: 'De jure segregation', def: 'Segregation by law or official government action. Unconstitutional after Brown.' },
+  { cat: 'terms', term: 'De facto segregation', def: 'Segregation in fact (usually from housing patterns) without official government intent. Harder to remedy through courts.' },
+  { cat: 'terms', term: 'Establishment Clause', def: '1st Amendment clause prohibiting government establishment of religion. "Congress shall make no law respecting an establishment of religion..."' },
+  { cat: 'terms', term: 'Free Exercise Clause', def: '1st Amendment clause protecting the free exercise of religion. Cannot be used to justify violations of valid, neutral laws of general applicability.' },
+  { cat: 'terms', term: 'Lemon Test', def: 'Three-part test for Establishment Clause challenges: secular purpose, principal effect neutral, no excessive entanglement. Supplanted in some contexts by "history and tradition" (Kennedy 2022).' },
+  { cat: 'terms', term: 'Stare decisis', def: 'The principle that courts follow precedent within their jurisdiction. Latin for "to stand by things decided."' },
+  { cat: 'terms', term: '10th Amendment', def: 'Powers not delegated to the U.S. by the Constitution are reserved to the states. Source of state authority over education.' },
+  { cat: 'terms', term: '14th Amendment', def: 'Applies Due Process and Equal Protection to the states. Foundation of Brown, Goss, Title IX enforcement, desegregation cases.' },
+  { cat: 'terms', term: 'Equal Protection Clause', def: '14th Amendment clause: "No State shall deny to any person within its jurisdiction the equal protection of the laws."' },
+  { cat: 'terms', term: 'Procedural due process', def: 'Fair procedures (notice, hearing) before the government deprives a person of life, liberty, or property interest.' },
+  { cat: 'terms', term: 'Substantive due process', def: 'The rule or punishment itself must be reasonable and not arbitrary; certain fundamental rights are protected from government interference.' },
+  { cat: 'terms', term: 'In loco parentis', def: 'Latin for "in place of the parent." Doctrine giving schools authority to act on students\' behalf for health, safety, and education.' },
+  { cat: 'terms', term: 'Quid pro quo harassment', def: 'Submission to unwelcome sexual conduct is made a condition of an educational benefit or opportunity.' },
+  { cat: 'terms', term: 'Hostile environment harassment', def: 'Conduct severe, pervasive, and objectively offensive enough to deny a student equal access to the educational program.' },
+  { cat: 'terms', term: 'Deliberate indifference', def: 'Response to known harassment that is clearly unreasonable in light of known circumstances. The Title IX liability standard.' },
+  { cat: 'terms', term: 'Pickering balancing test', def: 'Weighs a public employee\'s interest in speaking as a citizen on matters of public concern against the employer\'s interest in efficient operation.' },
+  { cat: 'terms', term: 'Just cause', def: 'Legally sufficient reason to terminate a tenured teacher: incompetence, insubordination, immorality, neglect of duty, conviction of a crime, RIF.' },
+  { cat: 'terms', term: 'Tenure', def: 'Continuing contract status after a probationary period. Dismissal requires just cause plus full due process.' },
+  { cat: 'terms', term: 'Negligence', def: 'Most common school tort. Requires (1) duty, (2) breach, (3) causation, (4) damages.' },
+  { cat: 'terms', term: 'Tort liability (4 types)', def: 'Intentional torts, negligence, strict liability, and educational malpractice (which courts generally do NOT recognize).' },
+  { cat: 'terms', term: 'Fair use (4 factors)', def: '(1) purpose (educational/nonprofit favored), (2) nature of work, (3) amount used, (4) effect on the market.' },
+  { cat: 'terms', term: 'Mandatory reporter', def: 'Person legally required to report suspected child abuse or neglect. All educators in all 50 states. Standard is reasonable suspicion, not proof.' },
+
+  // --- DISABILITIES ---
+  { cat: 'disabilities', term: 'FAPE', def: 'Free Appropriate Public Education. Special education and related services provided at no cost, designed to meet the child\'s unique needs.' },
+  { cat: 'disabilities', term: 'LRE', def: 'Least Restrictive Environment. To the maximum extent appropriate, students with disabilities are educated with non-disabled peers.' },
+  { cat: 'disabilities', term: 'IEP', def: 'Individualized Education Program. Annual written plan including present levels, measurable goals, services, accommodations, placement.' },
+  { cat: 'disabilities', term: 'IEP Team', def: 'Must include parent(s), general ed teacher, special ed teacher, LEA representative, someone to interpret evaluation results, and the student when appropriate.' },
+  { cat: 'disabilities', term: 'Child Find', def: 'Affirmative district duty to identify, locate, and evaluate all children with disabilities in its jurisdiction.' },
+  { cat: 'disabilities', term: 'Stay-put provision', def: 'During IDEA disputes, the child remains in the current placement until resolution.' },
+  { cat: 'disabilities', term: 'Manifestation Determination Review (MDR)', def: 'If a student with a disability is disciplined for more than 10 days, the IEP team must determine whether the behavior was caused by the disability or by a failure to implement the IEP.' },
+  { cat: 'disabilities', term: '504 Plan', def: 'Accommodation plan under Section 504 of the Rehabilitation Act. Broader eligibility than IDEA; often used when student doesn\'t need specialized instruction.' },
+  { cat: 'disabilities', term: '13 IDEA categories', def: 'Autism; Deaf-Blindness; Deafness; Emotional Disturbance; Hearing Impairment; Intellectual Disability; Multiple Disabilities; Orthopedic Impairment; OHI; SLD; Speech/Language Impairment; TBI; Visual Impairment.' },
+  { cat: 'disabilities', term: 'Related services', def: 'Transportation, counseling, PT/OT, speech/language therapy, school health, nursing &mdash; services needed to enable the child to benefit from special education.' },
+  { cat: 'disabilities', term: 'Procedural safeguards', def: 'Parent rights under IDEA: written notice, informed consent, access to records, independent evaluation, mediation, due process hearing.' },
+
+  // --- STUDENT RIGHTS (FOCUS) ---
+  { cat: 'student', term: 'Substantial disruption (Tinker)', def: 'Threshold from Tinker v. Des Moines. Schools may restrict student speech only if it materially and substantially disrupts the educational environment or invades others\' rights.' },
+  { cat: 'student', term: 'Reasonable suspicion (T.L.O.)', def: 'Lower 4th Amendment standard applied in schools. Justified at inception + reasonable scope. Less than probable cause.' },
+  { cat: 'student', term: 'Goss v. Lopez procedures', def: 'For suspensions up to 10 days: (1) oral/written notice of charges, (2) explanation of evidence, (3) opportunity for student to present their side.' },
+  { cat: 'student', term: 'Three-prong Title IX athletics test', def: 'Satisfy ANY of: (1) participation opportunities substantially proportionate to enrollment, (2) history and continuing practice of program expansion, (3) interests and abilities of underrepresented sex fully and effectively accommodated.' },
+  { cat: 'student', term: 'Title IX Coordinator', def: 'Required designated district official for Title IX compliance, grievance handling, and prevention programs.' },
+  { cat: 'student', term: 'Hazelwood standard', def: 'Schools may regulate school-sponsored, curricular student speech if tied to legitimate pedagogical concerns. Contrast with Tinker\'s student-initiated speech.' },
+  { cat: 'student', term: 'Morse exception', def: 'Schools may restrict student speech that promotes illegal drug use at school-sponsored events.' },
+  { cat: 'student', term: 'Mahanoy rule', def: 'Off-campus student speech has diminished school authority but is not entirely outside school reach &mdash; threats, harassment, cheating still actionable.' },
+  { cat: 'student', term: 'FERPA &mdash; who gets rights', def: 'Parents until the student turns 18 (or enrolls in postsecondary school at any age); then the eligible student.' },
+  { cat: 'student', term: 'Directory information', def: 'FERPA-defined category (name, address, grade level, etc.) that schools MAY disclose without consent UNLESS parent opts out.' },
+];
+
+
+/* ===== QUIZ DATA ===== */
+/* tag values: history | religion | student | teachers | disabilities */
+const QUESTIONS = [
+  // ----- HISTORY & STRUCTURE -----
+  {
+    tag: 'history',
+    q: 'Who is considered the "Father of the Common School" and led the movement for free, universal, state-funded public education in Massachusetts?',
+    options: ['John Dewey', 'Horace Mann', 'Thomas Jefferson', 'Noah Webster'],
+    ans: 1,
+    expl: 'Horace Mann served as Secretary of the Massachusetts Board of Education in the 1830s-40s and championed the common school model that became the foundation of American public education.'
+  },
+  {
+    tag: 'history',
+    q: 'Which state passed the first Compulsory Attendance Act in 1852?',
+    options: ['New York', 'Virginia', 'Massachusetts', 'Pennsylvania'],
+    ans: 2,
+    expl: 'Massachusetts, under Horace Mann\'s influence, passed the nation\'s first compulsory attendance law in 1852 and became the model for other states.'
+  },
+  {
+    tag: 'history',
+    q: 'Which federal law first established a major federal role in K-12 education as part of the War on Poverty and created Title I?',
+    options: ['NCLB (2002)', 'ESSA (2015)', 'ESEA (1965)', 'IDEA (1990)'],
+    ans: 2,
+    expl: 'The Elementary and Secondary Education Act of 1965 (ESEA) created Title I funding for low-income students and was the first major federal K-12 law.'
+  },
+  {
+    tag: 'history',
+    q: 'What is the correct chronological order of the following reauthorizations of ESEA?',
+    options: ['NCLB → IASA → ESSA', 'IASA → NCLB → ESSA', 'ESSA → NCLB → IASA', 'NCLB → ESSA → IASA'],
+    ans: 1,
+    expl: 'IASA (1994) came first, then NCLB (2002), then ESSA (2015) &mdash; the current reauthorization.'
+  },
+  {
+    tag: 'history',
+    q: 'Which constitutional amendment is the basis for state (rather than federal) authority over public education?',
+    options: ['1st Amendment', '10th Amendment', '14th Amendment', '4th Amendment'],
+    ans: 1,
+    expl: 'Education is not mentioned in the U.S. Constitution, so under the 10th Amendment it is a power reserved to the states.'
+  },
+  {
+    tag: 'history',
+    q: 'The Equal Protection Clause, which is the foundation of Brown v. Board of Education and much of school civil rights law, is found in which amendment?',
+    options: ['1st Amendment', '5th Amendment', '10th Amendment', '14th Amendment'],
+    ans: 3,
+    expl: 'The 14th Amendment applies Due Process and Equal Protection to the states and is the foundation of Brown, Goss, and Title IX litigation.'
+  },
+  {
+    tag: 'history',
+    q: 'What is stare decisis?',
+    options: ['The rule requiring Congress to fund all federal mandates', 'The principle that courts follow precedent within their jurisdiction', 'A legal term for compulsory attendance', 'A due process requirement for tenured teachers'],
+    ans: 1,
+    expl: 'Stare decisis is Latin for "to stand by things decided" &mdash; courts follow prior rulings within their jurisdiction to promote stability and predictability.'
+  },
+  {
+    tag: 'history',
+    q: 'Which legislation expanded fair use for distance learning with specific technological and procedural safeguards?',
+    options: ['FERPA', 'HIPAA', 'TEACH Act', 'NCLB'],
+    ans: 2,
+    expl: 'The TEACH Act of 2002 expanded copyright fair-use provisions for distance/online education when schools follow specified safeguards.'
+  },
+
+  // ----- DESEGREGATION (HISTORY/STRUCTURE blend) -----
+  {
+    tag: 'history',
+    q: 'Which case established the "separate but equal" doctrine in 1896?',
+    options: ['Brown v. Board of Education', 'Plessy v. Ferguson', 'Swann v. Charlotte-Mecklenburg', 'Milliken v. Bradley'],
+    ans: 1,
+    expl: 'Plessy v. Ferguson (1896) upheld state-sanctioned segregation under "separate but equal" for 58 years, until Brown overturned it.'
+  },
+  {
+    tag: 'history',
+    q: 'Brown v. Board of Education (1954) was decided primarily on which constitutional grounds?',
+    options: ['1st Amendment Free Exercise Clause', '4th Amendment search and seizure', '14th Amendment Equal Protection Clause', '10th Amendment state powers'],
+    ans: 2,
+    expl: 'Brown held that segregation in public schools violated the Equal Protection Clause of the 14th Amendment: "separate educational facilities are inherently unequal."'
+  },
+  {
+    tag: 'history',
+    q: 'The phrase "with all deliberate speed" came from which decision?',
+    options: ['Brown I (1954)', 'Brown II (1955)', 'Swann (1971)', 'Milliken (1974)'],
+    ans: 1,
+    expl: 'Brown II (1955) ordered desegregation "with all deliberate speed," language that many districts used to delay integration for years.'
+  },
+  {
+    tag: 'history',
+    q: 'What is the difference between de jure and de facto segregation?',
+    options: ['De jure = by housing patterns; de facto = by law', 'De jure = by law; de facto = by fact, often housing patterns', 'They are synonyms', 'De jure = federal; de facto = state'],
+    ans: 1,
+    expl: 'De jure segregation is by law or official action (unconstitutional). De facto segregation is by fact &mdash; usually from housing patterns &mdash; without official intent, and courts have limited power to remedy it.'
+  },
+
+  // ----- RELIGION -----
+  {
+    tag: 'religion',
+    q: 'The Lemon test from Lemon v. Kurtzman (1971) requires that a government action involving religion have all of the following EXCEPT:',
+    options: ['A secular purpose', 'A principal effect that neither advances nor inhibits religion', 'No excessive government entanglement with religion', 'Approval by a majority of parents in the district'],
+    ans: 3,
+    expl: 'The three Lemon prongs are secular purpose, neutral effect, and no excessive entanglement. There is no "parent approval" prong.'
+  },
+  {
+    tag: 'religion',
+    q: 'Engel v. Vitale (1962) held that state-composed prayer in public schools violates the Establishment Clause. Was the Court\'s decision affected by the prayer being voluntary?',
+    options: ['Yes &mdash; voluntary prayer is always allowed', 'No &mdash; the state cannot sponsor prayer even if voluntary', 'Only if most students were Christian', 'Only if parents objected'],
+    ans: 1,
+    expl: 'The Court held that the Establishment Clause bars government-composed prayer regardless of whether student participation is voluntary.'
+  },
+  {
+    tag: 'religion',
+    q: 'Which case struck down Alabama\'s "moment of silence for meditation or voluntary prayer" statute?',
+    options: ['Engel v. Vitale', 'Lee v. Weisman', 'Wallace v. Jaffree', 'Santa Fe v. Doe'],
+    ans: 2,
+    expl: 'Wallace v. Jaffree (1985) struck down the Alabama law because the legislative record showed the state\'s purpose was religious, failing the Lemon test.'
+  },
+  {
+    tag: 'religion',
+    q: 'Under the Equal Access Act (1984), a public secondary school that allows non-curricular clubs to meet:',
+    options: ['Must exclude all religious clubs', 'Must allow religious, political, and philosophical clubs on equal terms', 'May allow religious clubs only if a teacher sponsors them', 'May restrict religious clubs to off-campus meetings'],
+    ans: 1,
+    expl: 'The Equal Access Act requires viewpoint-neutral access: if a school allows any non-curricular clubs, it must allow religious, political, and philosophical clubs too.'
+  },
+  {
+    tag: 'religion',
+    q: 'In Wisconsin v. Yoder (1972), the Court held that:',
+    options: ['All religious parents can opt out of compulsory education', 'Amish parents could not be compelled to send children to school past 8th grade', 'Public schools must offer religious curriculum on request', 'Home schooling cannot be restricted in any way'],
+    ans: 1,
+    expl: 'The Court balanced Wisconsin\'s compulsory attendance law against the Amish free exercise claim and found the state interest did not outweigh the religious liberty claim in this narrow context.'
+  },
+  {
+    tag: 'religion',
+    q: 'In Kennedy v. Bremerton (2022), the Supreme Court held that:',
+    options: ['All school prayers are unconstitutional', 'A coach\'s personal, post-game prayer on the field was protected free exercise', 'Only silent prayer is permitted in schools', 'Public schools may require religious instruction'],
+    ans: 1,
+    expl: 'Kennedy v. Bremerton protected the coach\'s private religious exercise and signaled the Court\'s move toward a "history and tradition" test, away from a strict Lemon application.'
+  },
+
+  // ----- CURRICULUM / ELL -----
+  {
+    tag: 'religion',
+    q: 'Which case established that schools must provide meaningful access to curriculum for students who do not speak English?',
+    options: ['Plyler v. Doe', 'Lau v. Nichols', 'Brown v. Board', 'Casta&ntilde;eda v. Pickard'],
+    ans: 1,
+    expl: 'Lau v. Nichols (1974) held that failing to provide meaningful access to curriculum for non-English-speaking students violated Title VI of the Civil Rights Act.'
+  },
+  {
+    tag: 'religion',
+    q: 'Casta&ntilde;eda v. Pickard (1981) established a three-prong test for evaluating ELL programs. Which is NOT one of the prongs?',
+    options: ['Based on sound educational theory', 'Adequately resourced and implemented', 'Evaluated and modified if students are not succeeding', 'Approved by the school board\'s language committee'],
+    ans: 3,
+    expl: 'The three prongs are: (1) sound educational theory, (2) adequately implemented, (3) evaluated and modified. There is no school-board-committee prong.'
+  },
+  {
+    tag: 'religion',
+    q: 'Plyler v. Doe (1982) held that:',
+    options: ['Undocumented children may be excluded from public schools', 'States may not deny free public education to undocumented children', 'Bilingual education is constitutionally required', 'States must fund parochial schools equally'],
+    ans: 1,
+    expl: 'Plyler v. Doe struck down a Texas law denying free public education to undocumented children, holding it violated the Equal Protection Clause.'
+  },
+
+  // ----- STUDENT RIGHTS (FOCUS AREA) -----
+  {
+    tag: 'student',
+    q: 'What is the core holding of Tinker v. Des Moines (1969)?',
+    options: ['Schools may ban any speech they find offensive', 'Students "do not shed their constitutional rights at the schoolhouse gate"; speech protected unless it causes substantial disruption', 'Students have no First Amendment rights at school', 'Only off-campus speech is protected'],
+    ans: 1,
+    expl: 'Tinker established the baseline: student speech is protected unless it causes substantial disruption or invades the rights of others.'
+  },
+  {
+    tag: 'student',
+    q: 'Which case upheld school authority over lewd or vulgar student speech at a school assembly?',
+    options: ['Tinker v. Des Moines', 'Bethel v. Fraser', 'Hazelwood v. Kuhlmeier', 'Morse v. Frederick'],
+    ans: 1,
+    expl: 'Bethel v. Fraser (1986) held that schools may enforce civility norms and punish lewd/vulgar speech at school-sponsored events.'
+  },
+  {
+    tag: 'student',
+    q: 'Hazelwood v. Kuhlmeier (1988) governs speech in:',
+    options: ['Off-campus student social media', 'Student-initiated armband protests', 'School-sponsored, curricular expression like student newspapers', 'Teacher curriculum decisions'],
+    ans: 2,
+    expl: 'Hazelwood permits schools to regulate school-sponsored speech (newspaper, plays, curricular expression) when tied to legitimate pedagogical concerns.'
+  },
+  {
+    tag: 'student',
+    q: '"Bong Hits 4 Jesus" is the shorthand for which case?',
+    options: ['Tinker v. Des Moines', 'Morse v. Frederick', 'Mahanoy v. B.L.', 'Bethel v. Fraser'],
+    ans: 1,
+    expl: 'Morse v. Frederick (2007) allowed schools to restrict student speech promoting illegal drug use at school-sponsored events.'
+  },
+  {
+    tag: 'student',
+    q: 'Mahanoy v. B.L. (2021) addressed what issue?',
+    options: ['Drug testing of athletes', 'Off-campus social media speech by a student', 'Teacher-led prayer at graduation', 'Student records access'],
+    ans: 1,
+    expl: 'Mahanoy held that a student\'s off-campus Snapchat post was protected speech. Schools have diminished &mdash; but not zero &mdash; authority over off-campus speech.'
+  },
+  {
+    tag: 'student',
+    q: 'Under New Jersey v. T.L.O. (1985), what standard applies to school official searches of students?',
+    options: ['Probable cause, the same as police', 'A warrant is always required', 'Reasonable suspicion &mdash; justified at inception and reasonable in scope', 'No standard is required'],
+    ans: 2,
+    expl: 'T.L.O. established a lower standard for school searches: reasonable suspicion, justified at inception and reasonable in scope given the student\'s age and the infraction.'
+  },
+  {
+    tag: 'student',
+    q: 'Vernonia v. Acton (1995) held that:',
+    options: ['All drug testing of students is unconstitutional', 'Suspicionless drug testing of student athletes is permissible', 'Schools may never search a student\'s locker', 'Police must always be present for student searches'],
+    ans: 1,
+    expl: 'Vernonia permitted random, suspicionless drug testing of student athletes, citing diminished privacy expectations and safety concerns. Earls (2002) extended this to all competitive extracurriculars.'
+  },
+  {
+    tag: 'student',
+    q: 'In Safford v. Redding (2009), the Court held that a strip search of a 13-year-old for ibuprofen was unconstitutional because:',
+    options: ['School officials must have probable cause in all searches', 'The search was not justified at inception', 'The scope of the search was unreasonable given the infraction', 'Strip searches are always unconstitutional'],
+    ans: 2,
+    expl: 'Safford applied the second T.L.O. prong: the search\'s scope must be reasonable given the infraction. Strip-searching for ibuprofen exceeded that limit.'
+  },
+  {
+    tag: 'student',
+    q: 'Goss v. Lopez (1975) established that students facing a suspension of up to 10 days are entitled to:',
+    options: ['A formal trial with legal representation', 'Oral/written notice of charges, explanation of evidence, and opportunity to present their side', 'Automatic reinstatement pending appeal', 'No process at all'],
+    ans: 1,
+    expl: 'Goss established minimum due process for short suspensions: notice, explanation of evidence, and chance to respond. Longer suspensions/expulsions require more formal process.'
+  },
+  {
+    tag: 'student',
+    q: 'In Ingraham v. Wright (1977), the Court ruled that corporal punishment in public schools:',
+    options: ['Violates the 8th Amendment (cruel and unusual)', 'Does not violate the 8th Amendment; state tort law is the remedy', 'Is always unconstitutional', 'Requires parent consent in all states'],
+    ans: 1,
+    expl: 'Ingraham held the 8th Amendment applies to criminal punishment, not school discipline. Excessive force is addressed by state tort or criminal law; state statutes vary.'
+  },
+  {
+    tag: 'student',
+    q: 'FERPA grants student education-record rights to parents until:',
+    options: ['The child enters middle school', 'The child turns 18 or enrolls in postsecondary education', 'The child graduates from high school', 'The child reaches age 21'],
+    ans: 1,
+    expl: 'FERPA rights transfer to the "eligible student" when the student turns 18 or enrolls in a postsecondary institution at any age.'
+  },
+  {
+    tag: 'student',
+    q: 'Which of the following is an example of FERPA "directory information" that may be disclosed without consent unless a parent opts out?',
+    options: ['Disciplinary records', 'Grades', 'Name, address, grade level', 'IEP contents'],
+    ans: 2,
+    expl: 'Directory information is the limited category (name, address, phone, photo, grade level, honors) that schools may release unless the parent opts out. Grades, disciplinary, and special education records are NOT directory information.'
+  },
+  {
+    tag: 'student',
+    q: 'Owasso v. Falvo (2002) held that peer grading (students grading each other\'s papers):',
+    options: ['Violates FERPA', 'Does not violate FERPA', 'Is permitted only in secondary schools', 'Requires parental consent in all cases'],
+    ans: 1,
+    expl: 'The Court unanimously held that peer grading does not create an "education record" under FERPA and therefore does not require consent.'
+  },
+  {
+    tag: 'student',
+    q: 'Title IX of the Education Amendments of 1972 prohibits discrimination on the basis of:',
+    options: ['Race in federally funded programs', 'Sex in federally funded education programs', 'Disability in employment', 'Religion in school curriculum'],
+    ans: 1,
+    expl: 'Title IX is the federal sex-discrimination statute in education. Race/color/national origin is Title VI; disability is 504/ADA/IDEA.'
+  },
+  {
+    tag: 'student',
+    q: 'The three-prong Title IX athletics test is satisfied if a school meets:',
+    options: ['All three prongs', 'At least two prongs', 'Any one prong', 'The proportionality prong only'],
+    ans: 2,
+    expl: 'A school satisfies Title IX athletics requirements by meeting ANY ONE of the three prongs: proportionality, history of expansion, or full accommodation of interests.'
+  },
+  {
+    tag: 'student',
+    q: 'Under Gebser v. Lago Vista (1998), a school is liable for teacher-on-student harassment only when:',
+    options: ['The student files a police report', 'An official with authority had actual knowledge and responded with deliberate indifference', 'Any teacher in the building knew about it', 'The harassment was physical'],
+    ans: 1,
+    expl: 'Gebser established a high standard: liability requires both actual knowledge by someone with authority to act AND a deliberately indifferent response.'
+  },
+  {
+    tag: 'student',
+    q: 'Davis v. Monroe County (1999) extended the Gebser liability standard to:',
+    options: ['Teacher-on-teacher harassment', 'Student-on-student (peer) harassment', 'Harassment of parents', 'Bus driver misconduct only'],
+    ans: 1,
+    expl: 'Davis held that schools may be liable for peer harassment under the same standard: actual knowledge + deliberate indifference + harassment so severe/pervasive it denies equal access.'
+  },
+  {
+    tag: 'student',
+    q: 'Jackson v. Birmingham (2005) established that Title IX protects individuals from:',
+    options: ['Religious discrimination', 'Retaliation for complaining about sex discrimination', 'Age-based harassment', 'Academic ability grouping'],
+    ans: 1,
+    expl: 'Jackson extended Title IX to protect complainants from retaliation, which is essential to enforcement.'
+  },
+  {
+    tag: 'student',
+    q: 'Which of these is a legally required role for every school district under Title IX?',
+    options: ['Mandatory reporter coordinator', 'Title IX Coordinator', 'IDEA compliance officer', 'ELL program director'],
+    ans: 1,
+    expl: 'Every district must designate a Title IX Coordinator who oversees compliance, grievance procedures, and prevention programs.'
+  },
+  {
+    tag: 'student',
+    q: 'Educators in all 50 states are legally classified as what under child abuse reporting laws?',
+    options: ['Optional reporters', 'Mandatory reporters', 'Permissive reporters', 'Qualified reporters'],
+    ans: 1,
+    expl: 'Every state designates educators as mandatory reporters. The standard is reasonable suspicion &mdash; you report, you don\'t investigate.'
+  },
+
+  // ----- TEACHERS' RIGHTS -----
+  {
+    tag: 'teachers',
+    q: 'Pickering v. Board of Education (1968) established what test?',
+    options: ['The Lemon test', 'The balancing test for public employee speech on matters of public concern', 'The reasonable suspicion test', 'The substantial disruption test'],
+    ans: 1,
+    expl: 'Pickering balances the employee\'s interest as a citizen speaking on public concern against the employer\'s interest in efficient operation of the workplace.'
+  },
+  {
+    tag: 'teachers',
+    q: 'Garcetti v. Ceballos (2006) held that:',
+    options: ['All public employee speech is protected', 'Speech made pursuant to official duties is not protected by the 1st Amendment', 'Teachers may refuse to teach the curriculum', 'Public employees can never be disciplined for speech'],
+    ans: 1,
+    expl: 'Garcetti was a major narrowing of public employee speech: when speaking pursuant to official duties, employees speak for the government, not as citizens, and have no 1st Amendment protection.'
+  },
+  {
+    tag: 'teachers',
+    q: 'Connick v. Myers (1983) held that speech on private workplace grievances is:',
+    options: ['Fully protected', 'Not protected under the 1st Amendment', 'Protected only if in writing', 'Protected only for tenured employees'],
+    ans: 1,
+    expl: 'Connick narrowed Pickering by holding that purely private grievances (internal workplace disputes) are not protected. Only speech on matters of public concern triggers Pickering analysis.'
+  },
+  {
+    tag: 'teachers',
+    q: 'Which federal law prohibits employment discrimination based on race, color, religion, sex, or national origin?',
+    options: ['Title VI', 'Title VII', 'Title IX', 'ADA'],
+    ans: 1,
+    expl: 'Title VII of the Civil Rights Act of 1964 covers employment discrimination and is enforced by the EEOC.'
+  },
+  {
+    tag: 'teachers',
+    q: 'The ADEA protects workers who are:',
+    options: ['Under 18', 'At least 21', 'At least 40', 'At least 65'],
+    ans: 2,
+    expl: 'The Age Discrimination in Employment Act (1967) protects workers age 40 and older.'
+  },
+  {
+    tag: 'teachers',
+    q: 'The FMLA provides eligible employees with:',
+    options: ['Up to 6 weeks paid leave', 'Up to 12 weeks unpaid, job-protected leave', 'Unlimited paid medical leave', 'Paid sabbatical every 7 years'],
+    ans: 1,
+    expl: 'The Family and Medical Leave Act (1993) provides up to 12 weeks of unpaid, job-protected leave for qualifying medical/family events.'
+  },
+  {
+    tag: 'teachers',
+    q: 'Dismissing a tenured teacher typically requires:',
+    options: ['No reason at all', 'Only a signed letter from the superintendent', 'Just cause plus due process (notice and hearing)', 'A majority vote by fellow teachers'],
+    ans: 2,
+    expl: 'Tenured teachers have a property interest in continued employment; dismissal requires just cause (incompetence, insubordination, immorality, neglect, conviction, RIF) plus due process per Loudermill.'
+  },
+  {
+    tag: 'teachers',
+    q: 'The Loudermill decision (1985) established that tenured public employees are entitled to:',
+    options: ['Automatic reinstatement if fired', 'Lifetime employment', 'Pre-termination due process (notice and opportunity to respond)', 'A jury trial in all discipline cases'],
+    ans: 2,
+    expl: 'Loudermill held that tenured public employees have a property interest that triggers pre-termination due process: notice, explanation of evidence, and opportunity to respond.'
+  },
+  {
+    tag: 'teachers',
+    q: 'Which of the following is the most common type of tort liability encountered in schools?',
+    options: ['Strict liability', 'Intentional tort', 'Negligence', 'Educational malpractice'],
+    ans: 2,
+    expl: 'Negligence (duty, breach, causation, damages) is by far the most common school tort. Educational malpractice is generally NOT recognized by courts.'
+  },
+  {
+    tag: 'teachers',
+    q: 'The four elements a plaintiff must prove in a negligence claim are:',
+    options: ['Duty, breach, causation, damages', 'Intent, act, harm, injury', 'Notice, hearing, appeal, remedy', 'Fault, fact, finding, fine'],
+    ans: 0,
+    expl: 'The classic four elements of negligence: (1) a duty owed, (2) breach of that duty, (3) the breach caused harm, (4) actual damages resulted.'
+  },
+
+  // ----- DISABILITIES -----
+  {
+    tag: 'disabilities',
+    q: 'Which law was originally passed as PL 94-142 in 1975 and later renamed in 1990?',
+    options: ['Section 504', 'ADA', 'IDEA', 'ESEA'],
+    ans: 2,
+    expl: 'PL 94-142 (1975, Education for All Handicapped Children Act) was reauthorized in 1990 as the Individuals with Disabilities Education Act (IDEA).'
+  },
+  {
+    tag: 'disabilities',
+    q: 'FAPE stands for:',
+    options: ['Federal Assistance for Public Education', 'Free Appropriate Public Education', 'Formal Academic Placement Evaluation', 'Funded Access to Public Entities'],
+    ans: 1,
+    expl: 'Free Appropriate Public Education &mdash; the foundational IDEA entitlement: special education and related services at no cost, designed to meet the child\'s unique needs.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'LRE requires that students with disabilities be educated:',
+    options: ['Only in separate special-education classrooms', 'With non-disabled peers to the maximum extent appropriate', 'Only in private schools', 'Only at home'],
+    ans: 1,
+    expl: 'Least Restrictive Environment means inclusion with non-disabled peers to the maximum extent appropriate for the child\'s needs, with supplementary aids and services as needed.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'Which law has the BROADEST definition of disability and applies regardless of whether the entity receives federal funds?',
+    options: ['IDEA', 'Section 504', 'ADA', 'ESEA'],
+    ans: 2,
+    expl: 'The ADA (1990) is the broadest: it applies to employment, public accommodations, and services regardless of federal funding. Section 504 requires federal funding; IDEA is a specialized funding law with narrower eligibility categories.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'How many IDEA eligibility categories are there?',
+    options: ['7', '10', '13', '15'],
+    ans: 2,
+    expl: 'IDEA has 13 eligibility categories: Autism, Deaf-Blindness, Deafness, Emotional Disturbance, Hearing Impairment, Intellectual Disability, Multiple Disabilities, Orthopedic Impairment, OHI, SLD, Speech/Language Impairment, TBI, Visual Impairment.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'Which of the following is REQUIRED on an IEP team under IDEA?',
+    options: ['The school board president', 'A parent of the child', 'The superintendent', 'A district attorney'],
+    ans: 1,
+    expl: 'IDEA requires: parent(s), general-ed teacher, special-ed teacher, an LEA representative, someone to interpret evaluation results, and the student when appropriate. Parents are essential.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'Child Find under IDEA requires districts to:',
+    options: ['Wait for parents to request an evaluation', 'Actively identify, locate, and evaluate children with disabilities in their jurisdiction', 'Fund evaluations for private school students only', 'Conduct annual health screenings'],
+    ans: 1,
+    expl: 'Child Find is the district\'s affirmative obligation to proactively find and evaluate all children with disabilities in its jurisdiction &mdash; not just wait for parent requests.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'A Manifestation Determination Review (MDR) must be conducted when:',
+    options: ['A student earns a failing grade', 'A student with a disability is disciplined for more than 10 school days', 'A teacher suspects a learning disability', 'A parent requests an IEP meeting'],
+    ans: 1,
+    expl: 'When a student with a disability is removed for more than 10 school days, the IEP team must determine whether the behavior was (1) caused by the disability or (2) a result of failure to implement the IEP.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'Honig v. Doe (1988) established what procedural protection?',
+    options: ['Mandatory home visits', 'The 10-day disciplinary rule for students with disabilities', 'Free lunch for all students', 'Annual IEP review requirement'],
+    ans: 1,
+    expl: 'Honig held that schools cannot unilaterally remove a student with a disability for more than 10 school days without the stay-put protections and MDR procedures.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'Board of Education v. Rowley (1982) set the IEP standard as:',
+    options: ['Maximum possible benefit to the student', 'Reasonably calculated to enable the child to receive educational benefit', 'Equal outcomes with non-disabled peers', 'Parent-determined goals only'],
+    ans: 1,
+    expl: 'Rowley held that FAPE requires an IEP "reasonably calculated to enable the child to receive educational benefit," NOT to maximize potential.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'Endrew F. v. Douglas County (2017):',
+    options: ['Overruled Rowley entirely', 'Lowered the FAPE standard', 'Raised the Rowley standard &mdash; IEP must enable progress appropriate in light of the child\'s circumstances, more than de minimis', 'Eliminated the need for IEPs'],
+    ans: 2,
+    expl: 'Endrew F. clarified and raised the Rowley bar: the IEP must be "reasonably calculated to enable the child to make progress appropriate in light of the child\'s circumstances" &mdash; more than merely de minimis.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'Under Schaffer v. Weast (2005), in an IDEA due process hearing, the burden of proof rests on:',
+    options: ['The school district always', 'The parents always', 'Whichever party is seeking relief', 'The hearing officer'],
+    ans: 2,
+    expl: 'Schaffer held the burden of proof rests on the party seeking relief &mdash; usually the parents &mdash; absent a state law to the contrary.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'Irving ISD v. Tatro (1984) and Cedar Rapids v. Garret F. (1999) both addressed what issue?',
+    options: ['Corporal punishment', 'Related services that must be provided under IDEA', 'Religious accommodations', 'Teacher tenure'],
+    ans: 1,
+    expl: 'Both cases clarified that "related services" under IDEA include health services (catheterization in Tatro, continuous nursing in Garret F.) as long as they are not strictly physician-only medical services.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'Under IDEA\'s "stay-put" provision:',
+    options: ['A student must stay in the current placement during a dispute', 'A teacher must remain in the IEP meeting until it ends', 'Parents must attend every IEP meeting', 'Districts must keep records for 7 years'],
+    ans: 0,
+    expl: 'Stay-put requires that during IDEA disputes, the child remains in the current educational placement until the dispute is resolved, protecting against unilateral changes.'
+  },
+  {
+    tag: 'disabilities',
+    q: 'Which is TRUE about Section 504 and IDEA?',
+    options: ['They are the same law', 'All IDEA-eligible students are automatically 504-eligible, but not all 504-eligible students qualify for IDEA', 'Section 504 only covers physical disabilities', 'IDEA has a broader definition of disability'],
+    ans: 1,
+    expl: 'IDEA has narrower eligibility (13 specific categories + adverse impact on education). Section 504 is broader (any mental or physical impairment that substantially limits a major life activity). Every IDEA student is also protected under 504.'
+  },
+];
+
+
+/* ===== FLASHCARD ENGINE ===== */
+let flashDeck = [];
+let flashIdx = 0;
+
+function renderFlash() {
+  const card = document.getElementById('flashcard');
+  const term = document.getElementById('flash-term');
+  const def = document.getElementById('flash-def');
+  const cat = document.getElementById('flash-cat');
+  const counter = document.getElementById('flash-counter');
+  card.classList.remove('flipped');
+  if (!flashDeck.length) {
+    term.textContent = 'No cards in this category';
+    def.textContent = '';
+    cat.textContent = '';
+    counter.textContent = '0 / 0';
+    return;
+  }
+  const c = flashDeck[flashIdx];
+  term.textContent = c.term;
+  def.innerHTML = c.def;
+  cat.textContent = catLabel(c.cat);
+  counter.textContent = (flashIdx + 1) + ' / ' + flashDeck.length;
+}
+
+function catLabel(c) {
+  return ({
+    history: 'History & Legislation',
+    court: 'Court Case',
+    terms: 'Key Term',
+    disabilities: 'Disabilities',
+    student: 'Student Rights'
+  })[c] || c;
+}
+
+function filterDeck() {
+  const v = document.getElementById('flash-filter').value;
+  flashDeck = (v === 'all') ? FLASHCARDS.slice() : FLASHCARDS.filter(c => c.cat === v);
+  flashIdx = 0;
+  renderFlash();
+}
+
+function shuffleDeck() {
+  for (let i = flashDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [flashDeck[i], flashDeck[j]] = [flashDeck[j], flashDeck[i]];
+  }
+  flashIdx = 0;
+  renderFlash();
+}
+
+document.getElementById('flashcard').addEventListener('click', () => {
+  document.getElementById('flashcard').classList.toggle('flipped');
+});
+document.getElementById('flash-prev').addEventListener('click', () => {
+  if (!flashDeck.length) return;
+  flashIdx = (flashIdx - 1 + flashDeck.length) % flashDeck.length;
+  renderFlash();
+});
+document.getElementById('flash-next').addEventListener('click', () => {
+  if (!flashDeck.length) return;
+  flashIdx = (flashIdx + 1) % flashDeck.length;
+  renderFlash();
+});
+document.getElementById('flash-filter').addEventListener('change', filterDeck);
+document.getElementById('flash-shuffle').addEventListener('click', shuffleDeck);
+
+/* ===== QUIZ ENGINE ===== */
+let quizBank = [];
+let quizIdx = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function startQuiz() {
+  const mode = document.getElementById('quiz-mode').value;
+  let pool = QUESTIONS.slice();
+  if (mode === '20') {
+    pool = pool.sort(() => Math.random() - 0.5).slice(0, 20);
+  } else if (mode !== 'all') {
+    pool = pool.filter(q => q.tag === mode);
+    pool = pool.sort(() => Math.random() - 0.5);
+  } else {
+    pool = pool.sort(() => Math.random() - 0.5);
+  }
+  quizBank = pool;
+  quizIdx = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  document.getElementById('quiz-start-controls').style.display = 'none';
+  document.getElementById('quiz-body').style.display = 'block';
+  document.getElementById('quiz-result').style.display = 'none';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if (quizIdx >= quizBank.length) { finishQuiz(); return; }
+  const q = quizBank[quizIdx];
+  const container = document.getElementById('question-container');
+  const bar = document.getElementById('quiz-bar');
+  bar.style.width = ((quizIdx) / quizBank.length * 100) + '%';
+  quizAnswered = false;
+  const letters = ['A','B','C','D','E'];
+  let html = '<div class="question-card">';
+  html += '<div class="q-num">Question ' + (quizIdx + 1) + ' of ' + quizBank.length + ' &bull; Score: ' + quizScore + '</div>';
+  html += '<div class="q-text">' + q.q + '</div>';
+  html += '<ul class="choices">';
+  q.options.forEach((opt, i) => {
+    html += '<li data-idx="' + i + '"><span class="choice-letter">' + letters[i] + '.</span> ' + opt + '</li>';
+  });
+  html += '</ul>';
+  html += '<div class="explanation" id="expl"><strong>Explanation:</strong> ' + (q.expl || '') + '</div>';
+  html += '</div>';
+  container.innerHTML = html;
+  container.querySelectorAll('.choices li').forEach(li => {
+    li.addEventListener('click', () => answerQuestion(parseInt(li.dataset.idx)));
+  });
+  document.getElementById('quiz-next').textContent = (quizIdx + 1 === quizBank.length) ? 'Finish' : 'Next Question';
+  document.getElementById('quiz-next').disabled = true;
+}
+
+function answerQuestion(idx) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizBank[quizIdx];
+  document.querySelectorAll('.choices li').forEach((li, i) => {
+    li.classList.add('disabled');
+    if (i === q.ans) li.classList.add('correct');
+    else if (i === idx) li.classList.add('incorrect');
+  });
+  if (idx === q.ans) quizScore++;
+  document.getElementById('expl').classList.add('show');
+  document.getElementById('quiz-next').disabled = false;
+  const qn = document.querySelector('.q-num');
+  qn.textContent = 'Question ' + (quizIdx + 1) + ' of ' + quizBank.length + ' \u2022 Score: ' + quizScore;
+}
+
+function finishQuiz() {
+  document.getElementById('quiz-body').style.display = 'none';
+  const result = document.getElementById('quiz-result');
+  result.style.display = 'block';
+  const pct = Math.round((quizScore / quizBank.length) * 100);
+  let msg = '';
+  if (pct >= 90) msg = 'Outstanding &mdash; exam-ready.';
+  else if (pct >= 80) msg = 'Strong work. A few weak spots to tighten up.';
+  else if (pct >= 70) msg = 'Solid foundation. Review the flashcards for missed areas.';
+  else if (pct >= 60) msg = 'You\'re getting there &mdash; revisit the Study Notes, then drill again.';
+  else msg = 'Take it back to the Study Notes and Flashcards &mdash; you\'ll get there.';
+  result.innerHTML = '<div class="score-card">' +
+    '<div class="score-num">' + pct + '%</div>' +
+    '<div class="score-label">' + quizScore + ' of ' + quizBank.length + ' correct</div>' +
+    '<div class="score-msg">' + msg + '</div>' +
+    '<button class="primary" onclick="resetQuiz()" style="padding:0.65rem 1.4rem;background:#c9a96e;color:#fff;border:none;border-radius:4px;cursor:pointer;font-family:\'Helvetica Neue\',Arial,sans-serif;font-size:0.95rem;">Take Another Quiz</button>' +
+    '</div>';
+}
+
+function resetQuiz() {
+  document.getElementById('quiz-start-controls').style.display = 'flex';
+  document.getElementById('quiz-body').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+}
+
+document.getElementById('quiz-start').addEventListener('click', startQuiz);
+document.getElementById('quiz-restart').addEventListener('click', resetQuiz);
+document.getElementById('quiz-next').addEventListener('click', () => {
+  quizIdx++;
+  renderQuestion();
+});
+
+/* ===== INIT ===== */
+filterDeck();
+</script>
+</body>
+</html>
